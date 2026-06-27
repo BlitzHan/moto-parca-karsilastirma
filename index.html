@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>660cc Parça Fiyat Karşılaştırması — Aprilia · Triumph · Honda</title>
+<meta name="description" content="Aprilia RS 660, Triumph Trident 660 ve Honda CBR650R'ın 13 yedek parça fiyatının karşılaştırması.">
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --ink:#16181d; --muted:#646b78;
+    --line:#e6e8ec; --accent:#1c2330; --best:#0f9d58; --best-bg:#eaf7ef;
+    --worst:#d23b3b; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+    --it:#0a8a3f; --gb:#1f4ab8; --jp:#c8102e;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  header.hero{background:var(--accent);color:#fff;padding:54px 0 64px}
+  .hero .wrap{position:relative}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9aa4b6;font-weight:600;margin:0 0 14px}
+  h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+  .lede{font-size:1.05rem;color:#c4cad6;max-width:60ch;margin:0}
+
+  /* Summary cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:-40px auto 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card .bar-top{position:absolute;inset:0 0 auto 0;height:4px}
+  .card.it .bar-top{background:var(--it)} .card.gb .bar-top{background:var(--gb)} .card.jp .bar-top{background:var(--jp)}
+  .card .flag{font-size:1.5rem}
+  .card .bike{font-weight:700;font-size:1.12rem;margin:8px 0 2px}
+  .card .country{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+  .card .tot-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+  .card .tot{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
+  .card .tot small{font-size:.95rem;font-weight:600;color:var(--muted)}
+  .rankpill{position:absolute;top:16px;right:16px;font-size:.7rem;font-weight:700;
+            padding:4px 10px;border-radius:999px;background:#eef0f3;color:#475065}
+  .rankpill.cheap{background:var(--best-bg);color:var(--best)}
+
+  /* Section heading */
+  section{padding:46px 0}
+  .sec-head{margin:0 0 6px;font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+  .sec-sub{margin:0 0 24px;color:var(--muted);font-size:.95rem}
+
+  /* Bar chart */
+  .bars{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);
+        border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .barrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px}
+  .barrow .lab{font-weight:600;font-size:.92rem}
+  .barrow .lab span{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+  .track{background:#eef0f3;border-radius:8px;height:34px;position:relative;overflow:hidden}
+  .fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;
+        padding-right:12px;color:#fff;font-weight:700;font-size:.9rem;white-space:nowrap;
+        min-width:fit-content;transition:width .9s cubic-bezier(.22,1,.36,1)}
+  .fill.it{background:var(--it)} .fill.gb{background:var(--gb)} .fill.jp{background:var(--jp)}
+
+  /* Table */
+  .tablecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+             box-shadow:var(--shadow);overflow:hidden}
+  .scroller{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:620px}
+  thead th{position:sticky;top:0;background:var(--accent);color:#fff;font-weight:600;
+           font-size:.82rem;text-align:right;padding:14px 16px;white-space:nowrap}
+  thead th.partcol{text-align:left}
+  thead th .flag{margin-right:6px}
+  tbody td{padding:13px 16px;text-align:right;border-top:1px solid var(--line);
+           font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
+  tbody td.partcol{text-align:left;font-weight:600}
+  tbody td.partcol small{display:block;color:var(--muted);font-weight:500;font-size:.74rem}
+  tbody tr:hover{background:#fafbfc}
+  td.best{color:var(--best);font-weight:700;background:var(--best-bg);position:relative}
+  td.best::after{content:"✓ en uygun";position:absolute;left:16px;font-size:.62rem;
+                 letter-spacing:.04em;color:var(--best);font-weight:700;text-transform:uppercase}
+  td.worst{color:var(--worst)}
+  tfoot td{padding:16px;border-top:2px solid var(--accent);font-weight:700;font-size:1rem;
+           text-align:right;font-variant-numeric:tabular-nums}
+  tfoot td.partcol{text-align:left}
+  tfoot td.best{background:var(--best-bg)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:16px 2px 0;font-size:.82rem;color:var(--muted)}
+  .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+  /* Availability */
+  .avail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .acard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+         padding:20px;box-shadow:var(--shadow)}
+  .acard h3{margin:0 0 14px;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+  .arow{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
+  .arow:first-of-type{border-top:0}
+  .arow .v{font-weight:700}
+
+  .callout{background:#fff7ed;border:1px solid #fcd9a8;color:#8a5a17;
+           border-radius:var(--radius);padding:18px 20px;font-size:.92rem;margin-top:22px}
+  .callout b{color:#6b430f}
+
+  /* Source / footer */
+  footer{background:var(--accent);color:#c4cad6;padding:34px 0;font-size:.86rem}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid #4b5468}
+  footer a:hover{border-color:#fff}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+  .disclaimer{margin-top:10px;color:#8b94a6;font-size:.78rem;max-width:70ch}
+
+  @media (max-width:760px){
+    .cards{grid-template-columns:1fr;margin-top:-44px}
+    .avail{grid-template-columns:1fr}
+    .barrow{grid-template-columns:110px 1fr;gap:10px}
+    .barrow .lab{font-size:.82rem}
+    header.hero{padding:40px 0 60px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">660cc Yedek Parça Analizi</p>
+    <h1>İtalyan, İngiliz ve Japon:<br>Hangi 660 sahibini üzer?</h1>
+    <p class="lede">Aynı segmentteki üç motosikletin — Aprilia RS 660, Triumph Trident 660 ve Honda CBR650R — yetkili bayilerden alınan <strong>13 yedek parça fiyatı</strong> tek tek karşılaştırıldı. "Japon ucuzdur" algısı gerçekten doğru mu?</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cards" id="cards"></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2 class="sec-head">13 parçanın toplam maliyeti</h2>
+    <p class="sec-sub">Bütün parçaları tek tek satın aldığınızda ödeyeceğiniz toplam tutar (sadece parça, işçilik hariç).</p>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2 class="sec-head">Parça parça karşılaştırma</h2>
+    <p class="sec-sub">Her satırda <span style="color:var(--best);font-weight:700">en ucuz</span> fiyat yeşil, en pahalısı kırmızı vurgulanmıştır. Tutarlar Türk Lirasıdır.</p>
+    <div class="tablecard">
+      <div class="scroller">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th class="partcol">Parça</th>
+              <th><span class="flag">🇮🇹</span>Aprilia RS&nbsp;660</th>
+              <th><span class="flag">🇬🇧</span>Triumph Trident&nbsp;660</th>
+              <th><span class="flag">🇯🇵</span>Honda CBR650R</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="legend">
+      <span><b style="background:var(--it)"></b>Aprilia (İtalya)</span>
+      <span><b style="background:var(--gb)"></b>Triumph (İngiltere)</span>
+      <span><b style="background:var(--jp)"></b>Honda (Japonya)</span>
+      <span><b style="background:var(--best)"></b>Satırın en uygunu</span>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2 class="sec-head">Parça bulunabilirliği & tedarik</h2>
+    <p class="sec-sub">Stok artık kimsenin avantajı değil — videodaki bilgiye göre üç markada da durum neredeyse aynı.</p>
+    <div class="avail" id="avail"></div>
+    <div class="callout">
+      <b>Sonuç:</b> "Japon ucuzdur, parçası hep bulunur" algısı bu üç motor için geçerli değil.
+      Ortalama fiyatlar birbirine yakın, tedarik süreleri (45–60 gün) aynı ve stokta neredeyse hiçbir parça yok.
+      Pahalı/ucuz değil — hepsi <b>"büyük motorun derdi büyüktür"</b> kategorisinde.
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div>Veri kaynağı: <a href="https://www.youtube.com/watch?v=A0PSh1g365U" target="_blank" rel="noopener">Analiz Moto Eksper — YouTube</a> · "Aprilia 660, CBR650R, Trident 660 Parça Fiyat Farkları"</div>
+      <p class="disclaimer">Fiyatlar videonun çekildiği dönemde yetkili bayilerden alınmıştır ve yalnızca parça bedelidir (işçilik dâhil değildir). Zamanla değişebilir; bağlayıcı değildir, bilgilendirme amaçlıdır.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const BIKES = [
+  {key:"it", name:"Aprilia RS 660",       country:"İtalya 🇮🇹",    flag:"🇮🇹", cls:"it"},
+  {key:"gb", name:"Triumph Trident 660",  country:"İngiltere 🇬🇧", flag:"🇬🇧", cls:"gb"},
+  {key:"jp", name:"Honda CBR650R",        country:"Japonya 🇯🇵",   flag:"🇯🇵", cls:"jp"},
+];
+
+// Fiyatlar: [Aprilia, Triumph, Honda]
+const PARTS = [
+  {ad:"Krank",            grup:"Motor",          f:[174424,123119,106570]},
+  {ad:"Egzantrik Zinciri",grup:"Motor",          f:[7014,9328,1889]},
+  {ad:"Yakıt Deposu",     grup:"Kaporta",        f:[150858,49290,91800]},
+  {ad:"Egzoz",            grup:"Egzoz",          f:[179147,100170,139900]},
+  {ad:"Radyatör",         grup:"Soğutma",        f:[97080,48495,36900]},
+  {ad:"Far",              grup:"Aydınlatma",     f:[68334,18000,19800]},
+  {ad:"Kontak (Anahtar)", grup:"Elektrik",       f:[49313,29000,49390]},
+  {ad:"Gösterge Paneli",  grup:"Elektrik",       f:[71890,83740,104300]},
+  {ad:"Ön Jant",          grup:"Aksam",          f:[50308,76850,106195]},
+  {ad:"Sol Ön Disk",      grup:"Fren",           f:[11000,13992,6489]},
+  {ad:"Sağ Amortisör",    grup:"Süspansiyon",    f:[95199,51145,43444]},
+  {ad:"Alt Mesnet (Şase)",grup:"Aksam",          f:[46384,19451,22188]},
+  {ad:"Debriyaj Maneti",  grup:"Kumanda",        f:[4986,3763,545]},
+];
+
+const fmt = n => n.toLocaleString("tr-TR") + " ₺";
+const totals = BIKES.map((_,i)=>PARTS.reduce((s,p)=>s+p.f[i],0));
+const idxMin = a => a.indexOf(Math.min(...a));
+const idxMax = a => a.indexOf(Math.max(...a));
+
+/* ---- Summary cards (ranked by total, cheapest first) ---- */
+const order = totals.map((t,i)=>i).sort((a,b)=>totals[a]-totals[b]);
+const cheapestTotal = idxMin(totals);
+const ranks = ["En ekonomik","2.","En pahalı"];
+document.getElementById("cards").innerHTML = order.map((i,pos)=>{
+  const b=BIKES[i];
+  const pill = pos===0 ? '<span class="rankpill cheap">'+ranks[0]+'</span>'
+              : '<span class="rankpill">'+(pos===2?ranks[2]:ranks[1])+'</span>';
+  return `<div class="card ${b.cls}">
+    <div class="bar-top"></div>${pill}
+    <div class="flag">${b.flag}</div>
+    <div class="bike">${b.name}</div>
+    <p class="country">${b.country}</p>
+    <p class="tot-label">13 parça toplamı</p>
+    <p class="tot">${totals[i].toLocaleString("tr-TR")} <small>₺</small></p>
+  </div>`;
+}).join("");
+
+/* ---- Bar chart ---- */
+const maxTot = Math.max(...totals);
+document.getElementById("bars").innerHTML = order.map(i=>{
+  const b=BIKES[i], w=(totals[i]/maxTot*100).toFixed(1);
+  return `<div class="barrow">
+    <div class="lab">${b.name.split(" ").slice(0,2).join(" ")}<span>${b.country}</span></div>
+    <div class="track"><div class="fill ${b.cls}" style="width:0" data-w="${w}">${fmt(totals[i])}</div></div>
+  </div>`;
+}).join("");
+requestAnimationFrame(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
+
+/* ---- Table ---- */
+const tb = document.querySelector("#tbl tbody");
+tb.innerHTML = PARTS.map(p=>{
+  const mn=idxMin(p.f), mx=idxMax(p.f);
+  const cells=p.f.map((v,i)=>{
+    let c=""; if(i===mn)c="best"; else if(i===mx)c="worst";
+    return `<td class="${c}">${fmt(v)}</td>`;
+  }).join("");
+  return `<tr><td class="partcol">${p.ad}<small>${p.grup}</small></td>${cells}</tr>`;
+}).join("");
+
+const mnT=idxMin(totals), mxT=idxMax(totals);
+document.querySelector("#tbl tfoot").innerHTML =
+  `<tr><td class="partcol">TOPLAM (13 parça)</td>`+
+  totals.map((v,i)=>`<td class="${i===mnT?'best':(i===mxT?'worst':'')}">${fmt(v)}</td>`).join("")+`</tr>`;
+
+/* ---- Availability ---- */
+const AVAIL = [
+  {key:"it", stok:"13'te 0", tedarik:"45–60 gün", not:"Tamamı yurt dışından"},
+  {key:"gb", stok:"13'te 2", tedarik:"45–60 gün", not:"2 parça hazır, kalanı yurt dışı"},
+  {key:"jp", stok:"13'te 0", tedarik:"45–60 gün", not:'"Stok bol" devri bitmiş'},
+];
+document.getElementById("avail").innerHTML = AVAIL.map(a=>{
+  const b=BIKES.find(x=>x.key===a.key);
+  return `<div class="acard">
+    <h3>${b.flag} ${b.name}</h3>
+    <div class="arow"><span>Yurt içi stok</span><span class="v">${a.stok}</span></div>
+    <div class="arow"><span>Tedarik süresi</span><span class="v">${a.tedarik}</span></div>
+    <div class="arow"><span>Durum</span><span>${a.not}</span></div>
+  </div>`;
+}).join("");
+</script>
+</body>
+</html>
